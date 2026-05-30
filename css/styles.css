@@ -1,0 +1,509 @@
+/* ============================================================
+   styles.css  –  Estilos globales del proyecto Dragon Ball Z
+   Colores principales: naranja #f5a623, amarillo #ffd700, negro/azul oscuro #0d1117
+   ============================================================ */
+
+/* ---------- VARIABLES DE DISEÑO ---------- */
+:root {
+  --color-bg:          #0d1117;
+  --color-bg-card:     #161b22;
+  --color-bg-card-alt: #1c2330;
+  --color-border:      #2a3444;
+  --color-primary:     #f5a623;   /* naranja */
+  --color-accent:      #ffd700;   /* amarillo dorado */
+  --color-accent-2:    #ff6b35;   /* naranja intenso */
+  --color-danger:      #e74c3c;
+  --color-success:     #2ecc71;
+  --color-text:        #e6edf3;
+  --color-text-muted:  #8b949e;
+  --color-text-dim:    #58647a;
+
+  --font-display: 'Bangers', cursive;
+  --font-body:    'Rajdhani', sans-serif;
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 8px 32px rgba(245, 166, 35, 0.25);
+  --transition:  0.3s ease;
+}
+
+/* ---------- RESET BASE ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- SCROLLBAR PERSONALIZADO ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 3px;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 56px;
+}
+
+.navbar__brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: var(--color-accent);
+  transition: color var(--transition);
+}
+.navbar__brand:hover {
+  color: var(--color-primary);
+}
+
+.navbar__links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.navbar__links a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.navbar__links a:hover,
+.navbar__links a.active {
+  color: var(--color-text);
+  border-bottom-color: var(--color-primary);
+}
+
+/* ============================================================
+   HERO  (solo index)
+   ============================================================ */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 3.5rem 1rem 2.5rem;
+  overflow: hidden;
+}
+
+/* Esferas decorativas de fondo */
+.hero__dragon-ball {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.07;
+  pointer-events: none;
+  animation: floatBall 6s ease-in-out infinite;
+}
+.db--1 {
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, var(--color-primary), transparent);
+  top: -40px; left: -60px;
+  animation-delay: 0s;
+}
+.db--2 {
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, var(--color-accent), transparent);
+  top: 10px; right: 80px;
+  animation-delay: 2s;
+}
+.db--3 {
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, var(--color-accent-2), transparent);
+  bottom: -20px; left: 40%;
+  animation-delay: 4s;
+}
+
+@keyframes floatBall {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-14px) scale(1.05); }
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  letter-spacing: 3px;
+  color: var(--color-text);
+  text-shadow: 0 0 40px rgba(245, 166, 35, 0.3);
+  position: relative;
+}
+
+.hero__subtitle {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  margin-top: 0.4rem;
+  position: relative;
+}
+
+/* ============================================================
+   CONTROLES: BUSCADOR + FILTRO
+   ============================================================ */
+.controls {
+  display: flex;
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  padding: 0 1.5rem;
+  flex-wrap: wrap;
+}
+
+.controls__search,
+.controls__select {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.65rem 1rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.controls__search {
+  flex: 1;
+  min-width: 200px;
+}
+.controls__search::placeholder {
+  color: var(--color-text-dim);
+}
+
+.controls__select {
+  min-width: 160px;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b949e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.2rem;
+}
+.controls__select option {
+  background: var(--color-bg-card);
+}
+
+.controls__search:focus,
+.controls__select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.12);
+}
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 1rem;
+}
+
+.loader__spinner {
+  width: 52px;
+  height: 52px;
+  border: 4px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loader__text {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   MENSAJE DE ERROR
+   ============================================================ */
+.error-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.error-msg__icon {
+  font-size: 2.5rem;
+}
+
+.error-msg p {
+  color: var(--color-text-muted);
+  max-width: 400px;
+}
+
+/* ============================================================
+   BOTONES REUTILIZABLES
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 0.5rem 1.1rem;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #111;
+}
+.btn--primary:hover {
+  background: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(245, 166, 35, 0.35);
+}
+
+.btn--planet {
+  background: linear-gradient(135deg, #1a6fa8, #1494d8);
+  color: #fff;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  margin-top: 1rem;
+}
+.btn--planet:hover {
+  background: linear-gradient(135deg, #1494d8, #1a6fa8);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(20, 148, 216, 0.4);
+}
+
+/* ============================================================
+   GRID DE PERSONAJES (index + planeta)
+   ============================================================ */
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+}
+
+/* ===== CARD DE PERSONAJE ===== */
+.character-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  animation: fadeInUp 0.4s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.character-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-primary);
+}
+
+/* Imagen de la card */
+.character-card__img-wrap {
+  background: #e8e8e8;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.character-card__img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform var(--transition);
+}
+.character-card:hover .character-card__img {
+  transform: scale(1.07);
+}
+
+/* Cuerpo de la card */
+.character-card__body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.character-card__name {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.45rem;
+}
+
+.character-card__meta {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  flex: 1;
+}
+.character-card__meta span {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.character-card__btn {
+  margin-top: 0.85rem;
+  width: 100%;
+}
+
+/* ============================================================
+   PAGINACIÓN
+   ============================================================ */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1rem 2.5rem;
+  flex-wrap: wrap;
+}
+
+.pagination__btn {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+  min-width: 38px;
+}
+
+.pagination__btn:hover:not(:disabled) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #111;
+}
+
+.pagination__btn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #111;
+  font-weight: 700;
+}
+
+.pagination__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagination__info {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  padding: 0 0.5rem;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  padding: 1.2rem;
+  color: var(--color-text-dim);
+  font-size: 0.82rem;
+}
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+  .controls {
+    flex-direction: column;
+    padding: 0 1rem;
+  }
+  .controls__select {
+    min-width: 100%;
+  }
+  .characters-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    padding: 0 1rem 1.5rem;
+  }
+  .hero__title {
+    font-size: 2rem;
+  }
+}

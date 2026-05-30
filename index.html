@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- RF1: Título de la página según el taller -->
+  <title>Dragon Ball Z</title>
+
+  <!-- Fuentes de Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar__brand">Dragon Ball API</a>
+    <ul class="navbar__links">
+      <li><a href="index.html" class="active">Personajes</a></li>
+      <li><a href="pages/personaje.html" id="nav-detalle">Detalle demo</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO / HEADER ===== -->
+  <header class="hero">
+    <div class="hero__dragon-ball db db--1"></div>
+    <div class="hero__dragon-ball db db--2"></div>
+    <div class="hero__dragon-ball db db--3"></div>
+    <h1 class="hero__title">Explorador Dragon Ball</h1>
+    <p class="hero__subtitle">
+      Consulta personajes, detalles, planeta de origen y transformaciones.
+    </p>
+  </header>
+
+  <!-- ===== CONTROLES: BUSCADOR + FILTRO ===== -->
+  <section class="controls">
+    <input
+      type="text"
+      id="searchInput"
+      class="controls__search"
+      placeholder="Buscar personaje..."
+      aria-label="Buscar personaje"
+    />
+    <select id="raceFilter" class="controls__select" aria-label="Filtrar por raza">
+      <option value="">Todas las razas</option>
+    </select>
+  </section>
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader__spinner"></div>
+    <p class="loader__text">Cargando personajes...</p>
+  </div>
+
+  <!-- ===== MENSAJE DE ERROR ===== -->
+  <div id="errorMsg" class="error-msg hidden" role="alert">
+    <span class="error-msg__icon">⚠️</span>
+    <p id="errorText">No se pudo conectar con la API. Por favor, intenta más tarde.</p>
+    <button id="retryBtn" class="btn btn--primary">Reintentar</button>
+  </div>
+
+  <!-- ===== GRID DE PERSONAJES ===== -->
+  <main id="charactersGrid" class="characters-grid" aria-label="Lista de personajes"></main>
+
+  <!-- ===== PAGINACIÓN ===== -->
+  <div id="pagination" class="pagination" role="navigation" aria-label="Paginación"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Dragon Ball Z &copy; 2024 &mdash; Proyecto Programación Web I</p>
+  </footer>
+
+  <!-- Script principal -->
+  <script src="js/app.js"></script>
+</body>
+</html>

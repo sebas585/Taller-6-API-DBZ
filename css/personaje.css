@@ -1,0 +1,219 @@
+/* ============================================================
+   personaje.css  –  Estilos exclusivos de personaje.html
+   ============================================================ */
+
+/* ---------- Página contenedora ---------- */
+.personaje-page {
+  max-width: 960px;
+  margin: 2rem auto 3rem;
+  padding: 0 1.5rem;
+}
+
+/* ============================================================
+   TARJETA PRINCIPAL DEL PERSONAJE
+   ============================================================ */
+.personaje-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* ----- Imagen ----- */
+.personaje-card__img-wrap {
+  flex-shrink: 0;
+  width: 240px;
+  background: #dde3ec;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+.personaje-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* ----- Info derecha ----- */
+.personaje-card__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.personaje-card__nombre {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 2px;
+  color: var(--color-text);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.personaje-card__subtitulo {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.2rem;
+}
+
+/* ----- Badges de stats ----- */
+.personaje-card__stats {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.3rem;
+}
+
+.stat-badge {
+  background: var(--color-bg-card-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 110px;
+}
+
+.stat-badge--highlight {
+  border-color: var(--color-primary);
+}
+
+.stat-badge__label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.stat-badge__value {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-accent);
+}
+
+.stat-badge--highlight .stat-badge__value {
+  color: var(--color-primary);
+}
+
+/* ----- Descripción ----- */
+.personaje-card__descripcion {
+  color: var(--color-text);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  max-width: 560px;
+}
+
+/* ============================================================
+   SECCIÓN TRANSFORMACIONES
+   ============================================================ */
+.transformaciones {
+  margin-top: 2.5rem;
+  animation: fadeInUp 0.5s ease 0.2s both;
+}
+
+.transformaciones__titulo {
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.transformaciones__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.2rem;
+}
+
+/* ----- Card de transformación ----- */
+.transf-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  animation: fadeInUp 0.4s ease both;
+}
+
+.transf-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-primary);
+}
+
+.transf-card__img-wrap {
+  background: #dde3ec;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.transf-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform var(--transition);
+}
+.transf-card:hover .transf-card__img {
+  transform: scale(1.08);
+}
+
+.transf-card__body {
+  padding: 0.7rem 0.6rem;
+}
+
+.transf-card__name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  margin-bottom: 0.2rem;
+  line-height: 1.3;
+}
+
+.transf-card__ki {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 680px) {
+  .personaje-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .personaje-card__img-wrap {
+    width: 100%;
+    min-height: 220px;
+  }
+
+  .personaje-card__stats {
+    justify-content: center;
+  }
+
+  .personaje-card__descripcion {
+    text-align: left;
+  }
+
+  .transformaciones__grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+}

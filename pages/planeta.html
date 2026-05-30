@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dragon Ball Z – Planeta</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos globales + estilos de planeta -->
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/planeta.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="../index.html" class="navbar__brand">Dragon Ball API</a>
+    <ul class="navbar__links">
+      <li><a href="../index.html">Personajes</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader__spinner"></div>
+    <p class="loader__text">Cargando planeta...</p>
+  </div>
+
+  <!-- ===== MENSAJE DE ERROR ===== -->
+  <div id="errorMsg" class="error-msg hidden" role="alert">
+    <span class="error-msg__icon">⚠️</span>
+    <p id="errorText">No se pudo cargar la información del planeta.</p>
+    <a href="../index.html" class="btn btn--primary">Volver al inicio</a>
+  </div>
+
+  <!-- ===== CONTENIDO DEL PLANETA ===== -->
+  <main id="planetaContent" class="planeta-page hidden" aria-label="Detalle de planeta">
+
+    <!-- Tarjeta del planeta -->
+    <section class="planeta-card">
+      <div class="planeta-card__img-wrap">
+        <img id="pl-img" src="" alt="" class="planeta-card__img" />
+      </div>
+      <div class="planeta-card__info">
+        <h1 id="pl-nombre" class="planeta-card__nombre"></h1>
+        <p id="pl-destruido" class="planeta-card__destruido hidden">Planeta destruido</p>
+        <p id="pl-descripcion" class="planeta-card__descripcion"></p>
+      </div>
+    </section>
+
+    <!-- Personajes del planeta -->
+    <section id="personajesPlanetaSection" class="personajes-planeta hidden">
+      <h2 class="personajes-planeta__titulo">Personajes del planeta</h2>
+      <div id="personajesPlanetaGrid" class="characters-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Dragon Ball Z &copy; 2024 &mdash; Proyecto Programación Web I</p>
+  </footer>
+
+  <!-- Script de planeta -->
+  <script src="../js/planeta.js"></script>
+</body>
+</html>

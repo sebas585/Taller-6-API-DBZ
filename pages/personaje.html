@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dragon Ball Z – Personaje</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos globales + estilos de personaje -->
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/personaje.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="../index.html" class="navbar__brand">Dragon Ball API</a>
+    <ul class="navbar__links">
+      <li><a href="../index.html" id="nav-volver">Volver al inicio</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader__spinner"></div>
+    <p class="loader__text">Cargando personaje...</p>
+  </div>
+
+  <!-- ===== MENSAJE DE ERROR ===== -->
+  <div id="errorMsg" class="error-msg hidden" role="alert">
+    <span class="error-msg__icon">⚠️</span>
+    <p id="errorText">No se pudo cargar la información del personaje.</p>
+    <a href="../index.html" class="btn btn--primary">Volver al inicio</a>
+  </div>
+
+  <!-- ===== CONTENIDO DEL PERSONAJE ===== -->
+  <main id="personajeContent" class="personaje-page hidden" aria-label="Detalle de personaje">
+
+    <!-- Tarjeta principal -->
+    <section class="personaje-card">
+      <div class="personaje-card__img-wrap">
+        <img id="pj-img" src="" alt="" class="personaje-card__img" />
+      </div>
+      <div class="personaje-card__info">
+        <h1 id="pj-nombre" class="personaje-card__nombre"></h1>
+        <p id="pj-subtitulo" class="personaje-card__subtitulo"></p>
+
+        <!-- Stats en badges -->
+        <div class="personaje-card__stats">
+          <div class="stat-badge">
+            <span class="stat-badge__label">Base Ki</span>
+            <span id="pj-ki" class="stat-badge__value"></span>
+          </div>
+          <div class="stat-badge stat-badge--highlight">
+            <span class="stat-badge__label">Max Ki</span>
+            <span id="pj-maxki" class="stat-badge__value"></span>
+          </div>
+          <div class="stat-badge">
+            <span class="stat-badge__label">ID</span>
+            <span id="pj-id" class="stat-badge__value"></span>
+          </div>
+        </div>
+
+        <!-- Descripción -->
+        <p id="pj-descripcion" class="personaje-card__descripcion"></p>
+
+        <!-- Botón Ver planeta -->
+        <button id="btnVerPlaneta" class="btn btn--planet">
+          🪐 Ver planeta: <span id="pj-planeta-nombre"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Transformaciones -->
+    <section id="transformacionesSection" class="transformaciones hidden">
+      <h2 class="transformaciones__titulo">Transformaciones</h2>
+      <div id="transformacionesGrid" class="transformaciones__grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Dragon Ball Z &copy; 2024 &mdash; Proyecto Programación Web I</p>
+  </footer>
+
+  <!-- Script de personaje -->
+  <script src="../js/personaje.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* ============================================================
+   planeta.css  –  Estilos exclusivos de planeta.html
+   ============================================================ */
+
+/* ---------- Página contenedora ---------- */
+.planeta-page {
+  max-width: 960px;
+  margin: 2rem auto 3rem;
+  padding: 0 1.5rem;
+}
+
+/* ============================================================
+   TARJETA PRINCIPAL DEL PLANETA
+   ============================================================ */
+.planeta-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* ----- Imagen del planeta ----- */
+.planeta-card__img-wrap {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0e1a;
+}
+
+.planeta-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.planeta-card__img-wrap:hover .planeta-card__img {
+  transform: scale(1.06) rotate(3deg);
+}
+
+/* Placeholder si no hay imagen */
+.planeta-card__img-placeholder {
+  font-size: 5rem;
+  user-select: none;
+}
+
+/* ----- Info derecha ----- */
+.planeta-card__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.planeta-card__nombre {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 2px;
+  color: var(--color-text);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.planeta-card__destruido {
+  display: inline-block;
+  color: var(--color-danger);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.7rem;
+}
+
+.planeta-card__descripcion {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  max-width: 540px;
+}
+
+/* ============================================================
+   SECCIÓN PERSONAJES DEL PLANETA
+   ============================================================ */
+.personajes-planeta {
+  animation: fadeInUp 0.5s ease 0.2s both;
+}
+
+.personajes-planeta__titulo {
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+/* Reutiliza .characters-grid y .character-card de styles.css */
+/* Las cards del planeta se muestran dentro de .characters-grid */
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .planeta-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .planeta-card__img-wrap {
+    width: 160px;
+    height: 160px;
+  }
+
+  .planeta-card__descripcion {
+    text-align: left;
+  }
+}
